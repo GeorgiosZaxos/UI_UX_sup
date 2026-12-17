@@ -1,27 +1,32 @@
 # ChatGPT Skills installation
 
-The canonical skill is .agents/skills/ui-ux-design-agent/.
+The canonical, vendor-neutral skill is stored at `.agents/skills/ui-ux-design-agent/`.
 
-## Create the upload archive
+## Prepare the upload ZIP
 
-Create a ZIP containing the contents of that skill directory, not an enclosing parent directory. The archive root must contain:
-- SKILL.md
-- references/ with all reference Markdown files
+Use the portable package `ui-ux-design-agent-skill.zip` supplied with this repository's distribution bundle, or create a ZIP containing the *contents* of `.agents/skills/ui-ux-design-agent/` rather than the enclosing parent directory.
 
-This repository's release assets may provide a prebuilt upload ZIP.
+The archive root must contain:
+- `SKILL.md`
+- `references/` with all reference Markdown files
+
+Do not include Claude or Gemini subagent definitions in this ChatGPT Skill archive.
 
 ## Upload in ChatGPT
 
 Where the Skills feature is available:
-1. Open ChatGPT's Plugins area and select the Skills tab.
-2. Select Add → Upload from your computer.
-3. Upload the ZIP.
-4. Review the content and any safety scan result.
-5. Install the skill and test it with a UI/UX design or review request.
+1. Open ChatGPT's sidebar and select **Plugins**.
+2. In the Plugin Directory, select the **Skills** tab.
+3. Select **Add → Upload from your computer**.
+4. Upload the ZIP.
+5. Review the content and any safety scan result.
+6. Install the skill and test it with a UI/UX design or review request.
 
 ## Availability caveat
 
-ChatGPT Skills availability, uploading, and sharing depend on product eligibility, workspace settings, and administrator permissions. OpenAI's current help documentation lists eligible Business, Enterprise, Healthcare, and Edu users, with availability subject to workspace settings. Do not assume the Skills upload option exists on every individual plan. If it is unavailable, use the skill as a reference document in a supported workspace or another Agent Skills-compatible tool; do not claim that a normal chat attachment permanently installs a skill.
+OpenAI currently lists Skills as available to eligible ChatGPT Business, Enterprise, Healthcare, and Edu users, subject to workspace settings and product availability. Workspace administrators can control whether members may create, upload, share, and install skills. The Skills tab or upload option may therefore be absent from an individual account or disabled by an administrator.
+
+A regular ChatGPT conversation attachment does not permanently install a skill. Where Skills are unavailable, use this repository as a reference package or install the canonical Agent Skill in a compatible coding-agent environment.
 
 Official documentation:
 - https://help.openai.com/en/articles/20001066-skills-in-chatgpt
