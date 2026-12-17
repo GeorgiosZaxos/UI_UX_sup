@@ -1,26 +1,27 @@
 # Claude Code installation
 
-This repository includes:
-- Project skill: .claude/skills/ui-ux-design-agent/
-- Specialist subagent: .claude/agents/ui-ux-design-agent.md
+This repository includes a self-contained Claude Code skill and a specialist subagent:
+
+- Project skill: `.claude/skills/ui-ux-design-agent/`
+- Specialist subagent: `.claude/agents/ui-ux-design-agent.md`
 
 ## Project-level use
 
-1. Clone the repository or copy its .claude/ directory and .agents/ directory into your project.
+1. Clone the repository or copy its `.claude/` directory into your project.
 2. Open Claude Code at the repository/project root and trust the folder when prompted.
-3. Use /ui-ux-design-agent to invoke the skill.
-4. Ask Claude to delegate to ui-ux-design-agent for a separate specialist review.
+3. Invoke the skill with `/ui-ux-design-agent`.
+4. For a separate delegated review, ask Claude Code to use the `ui-ux-design-agent` subagent.
 
-The subagent preloads the skill, runs in plan mode, and is restricted to Read, Grep, and Glob tools. It is intended for analysis and design handoff, not file modification.
+The Claude skill contains its own references directory and does not depend on the portable `.agents/` copy. The subagent preloads the Claude skill, runs in plan mode, and is restricted to Read, Grep, and Glob tools. It is intended for analysis and design handoff, not file modification.
 
 ## User-level use
 
-Copy:
-- .claude/skills/ui-ux-design-agent/ to ~/.claude/skills/ui-ux-design-agent/
-- .claude/agents/ui-ux-design-agent.md to ~/.claude/agents/ui-ux-design-agent.md
-- .agents/skills/ui-ux-design-agent/ to ~/.agents/skills/ui-ux-design-agent/ (or provide the canonical references at the paths expected by the skill).
+Copy these directories/files into the same user profile:
 
-Ensure the subagent's skill is installed at the same scope. The skill name in its skills frontmatter must remain ui-ux-design-agent.
+- `.claude/skills/ui-ux-design-agent/` to `%USERPROFILE%\.claude\skills\ui-ux-design-agent\` (Windows) or `~/.claude/skills/ui-ux-design-agent/` (macOS/Linux).
+- `.claude/agents/ui-ux-design-agent.md` to `%USERPROFILE%\.claude\agents\ui-ux-design-agent.md` (Windows) or `~/.claude/agents/ui-ux-design-agent.md` (macOS/Linux).
+
+Start a new Claude Code session or refresh skill discovery if needed.
 
 Official documentation:
 - https://code.claude.com/docs/en/skills
