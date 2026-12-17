@@ -7,7 +7,7 @@ description: "Activate the universal UI/UX design agent for product discovery, i
 
 This is the Claude Code native entry point. The canonical, vendor-neutral skill and all detailed references are stored at:
 
-.agents/skills/ui-ux-design-agent/SKILL.md
+same directory: SKILL.md and its references/ directory
 
 Read the canonical SKILL.md, then read references from that same directory as required by the task. Do not treat this adapter as an independent source of design rules.
 
