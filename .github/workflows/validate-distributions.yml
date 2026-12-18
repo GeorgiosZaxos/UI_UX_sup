@@ -26,6 +26,17 @@ jobs:
         run: bash -n installers/install.sh
       - name: Build platform packages
         run: python scripts/package_distributions.py --output dist
+      - name: Verify reproducible package output
+        run: |
+          python scripts/package_distributions.py --output dist-repeat
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+
+          first = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in Path("dist").glob("*.zip")}
+          second = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in Path("dist-repeat").glob("*.zip")}
+          assert first == second, "Package archives are not reproducible"
+          PY
       - name: Verify generated ZIP archives
         run: |
           python - <<'PY'
