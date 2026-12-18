@@ -46,4 +46,4 @@ The canonical skill and reference documents are stored under `.agents/skills/ui-
 
 See [core/ARCHITECTURE.md](core/ARCHITECTURE.md), [CHANGELOG.md](CHANGELOG.md), [VERSION](VERSION), and the platform installation guides under `distribution/`.
 
-**No executable application application runtime is required.** The repository contains agent instructions and reference documentation, plus small installation and validation scripts for native platform distribution.
+**No executable application runtime is required.** The repository contains agent instructions and reference documentation, plus small installation and validation scripts for native platform distribution.
