@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate native UI/UX agent distribution manifests and required payloads."""
+"""Validate manifests, source-of-truth parity, and required distribution payloads."""
 from __future__ import annotations
 
 import json
@@ -19,6 +19,10 @@ REQUIRED_REFERENCES = {
     "ui_ux_principles.md",
     "web_app_design.md",
 }
+PLATFORM_SKILLS = (
+    ROOT / "platforms/claude-plugin/skills/ui-ux-design-agent",
+    ROOT / "skills/ui-ux-design-agent",
+)
 
 
 def load_json(path: Path) -> dict:
@@ -31,54 +35,79 @@ def load_json(path: Path) -> dict:
     return payload
 
 
+def require_file(path: Path) -> None:
+    """Fail with a repository-relative path when a required file is absent."""
+    if not path.is_file() or path.stat().st_size == 0:
+        raise FileNotFoundError(f"Required file is missing or empty: {path.relative_to(ROOT)}")
+
+
+def validate_skill_parity() -> None:
+    """Ensure every platform copy matches the canonical skill and references."""
+    canonical = ROOT / ".agents/skills/ui-ux-design-agent"
+    canonical_skill = canonical / "SKILL.md"
+    require_file(canonical_skill)
+    canonical_text = canonical_skill.read_bytes()
+    canonical_refs = canonical / "references"
+    actual_refs = {item.name for item in canonical_refs.glob("*.md")}
+    missing = REQUIRED_REFERENCES - actual_refs
+    if missing:
+        raise FileNotFoundError(f"Canonical skill references missing: {sorted(missing)}")
+
+    for platform in PLATFORM_SKILLS:
+        skill = platform / "SKILL.md"
+        require_file(skill)
+        if skill.read_bytes() != canonical_text:
+            raise ValueError(f"Skill copy is out of sync: {skill.relative_to(ROOT)}")
+        refs = platform / "references"
+        for name in sorted(REQUIRED_REFERENCES):
+            source = canonical_refs / name
+            target = refs / name
+            require_file(target)
+            if source.read_bytes() != target.read_bytes():
+                raise ValueError(f"Reference copy is out of sync: {target.relative_to(ROOT)}")
+
+
 def main() -> int:
-    """Check all manifests and self-contained Claude plugin payload files."""
+    """Check all manifests, source parity, adapters, and installer payloads."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    if not version:
+        raise ValueError("VERSION must not be empty")
+
     claude_manifest = load_json(ROOT / "platforms/claude-plugin/.claude-plugin/plugin.json")
     marketplace = load_json(ROOT / ".claude-plugin/marketplace.json")
     gemini_manifest = load_json(ROOT / "gemini-extension.json")
 
     if claude_manifest.get("name") != "ui-ux-design-agent":
         raise ValueError("Unexpected Claude plugin name")
+    if claude_manifest.get("version") != version:
+        raise ValueError("Claude plugin version does not match VERSION")
     registrations = [item for item in marketplace.get("plugins", []) if item.get("name") == "ui-ux-design-agent"]
     if not registrations or registrations[0].get("source") != "./platforms/claude-plugin":
         raise ValueError("Claude marketplace does not point to the isolated native plugin")
+    if registrations[0].get("version") != version or marketplace.get("metadata", {}).get("version") != version:
+        raise ValueError("Claude marketplace version does not match VERSION")
     if gemini_manifest.get("name") != "ui-ux-design-agent":
         raise ValueError("Unexpected Gemini extension name")
+    if gemini_manifest.get("version") != version:
+        raise ValueError("Gemini extension version does not match VERSION")
     if gemini_manifest.get("contextFileName") != "GEMINI.md":
         raise ValueError("Gemini extension context file is not configured")
 
-    skill = ROOT / "platforms/claude-plugin/skills/ui-ux-design-agent/SKILL.md"
-    agent = ROOT / "platforms/claude-plugin/agents/ui-ux-design-agent.md"
-    if not skill.is_file() or not agent.is_file():
-        raise FileNotFoundError("Claude plugin skill or agent payload is missing")
-    skill_text = skill.read_text(encoding="utf-8")
-    if "name: ui-ux-design-agent" not in skill_text:
-        raise ValueError("Claude skill frontmatter name is invalid")
+    validate_skill_parity()
 
-    references = ROOT / "platforms/claude-plugin/skills/ui-ux-design-agent/references"
-    actual = {path.name for path in references.glob("*.md")}
-    missing = REQUIRED_REFERENCES - actual
-    if missing:
-        raise FileNotFoundError(f"Claude plugin references missing: {sorted(missing)}")
-
-    gemini_skill = ROOT / "skills/ui-ux-design-agent/SKILL.md"
-    if not gemini_skill.is_file():
-        raise FileNotFoundError("Gemini extension skill is missing")
-    gemini_references = ROOT / "skills/ui-ux-design-agent/references"
-    gemini_missing = REQUIRED_REFERENCES - {path.name for path in gemini_references.glob("*.md")}
-    if gemini_missing:
-        raise FileNotFoundError(f"Gemini extension references missing: {sorted(gemini_missing)}")
-
+    claude_agent = ROOT / "platforms/claude-plugin/agents/ui-ux-design-agent.md"
+    require_file(claude_agent)
     gemini_agent = ROOT / "agents/ui-ux-design-agent.md"
-    if not gemini_agent.is_file() or "kind: local" not in gemini_agent.read_text(encoding="utf-8"):
-        raise FileNotFoundError("Gemini extension subagent is missing or malformed")
+    require_file(gemini_agent)
+    if "kind: local" not in gemini_agent.read_text(encoding="utf-8"):
+        raise ValueError("Gemini extension subagent is missing or malformed")
+    require_file(ROOT / "GEMINI.md")
 
     for path in (ROOT / "installers/install.ps1", ROOT / "installers/install.sh"):
-        if not path.is_file() or path.stat().st_size == 0:
-            raise FileNotFoundError(f"Installer missing or empty: {path}")
+        require_file(path)
 
-    LOG.info("All distribution manifests and required payloads are valid.")
+    LOG.info("All manifests, source copies, adapters, and installer files are valid.")
     return 0
 
 
