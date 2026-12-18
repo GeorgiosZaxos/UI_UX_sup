@@ -26,3 +26,8 @@ Start a new Claude Code session or refresh skill discovery if needed.
 Official documentation:
 - https://code.claude.com/docs/en/skills
 - https://code.claude.com/docs/en/sub-agents
+
+
+## Native marketplace plugin
+
+The repository also includes a native Claude Code plugin under `platforms/claude-plugin/` and its marketplace catalog at `.claude-plugin/marketplace.json`. This distribution is separate from the project-local `.claude/` adapter described above. For installation and update commands, use [the installer guide](../../installers/README.md) and check the current [Claude Code plugin documentation](https://code.claude.com/docs/en/plugins).
