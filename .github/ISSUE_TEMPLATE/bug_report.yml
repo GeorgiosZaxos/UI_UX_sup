@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a reproducible defect in the agent, documentation, package, or installer.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include credentials, private data, or confidential project content."
+  - type: input
+    id: component
+    attributes:
+      label: Affected component
+      description: Skill, reference, Claude plugin, Gemini adapter, installer, packaging, or CI.
+      placeholder: "e.g. PowerShell installer"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Project and host versions
+      placeholder: "Project version, CLI version, OS"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitised logs or evidence
+      description: Remove secrets, tokens, private paths, and personal information.
+    validations:
+      required: false
