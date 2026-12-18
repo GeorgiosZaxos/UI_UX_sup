@@ -17,8 +17,8 @@ jobs:
       matrix:
         python-version: ["3.10", "3.14"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: Compile Python tooling
@@ -75,7 +75,7 @@ jobs:
               print(f"Verified {archive}")
           PY
       - name: Upload installable packages
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ui-ux-design-agent-platform-packages
           path: dist/*.zip
@@ -85,8 +85,8 @@ jobs:
     name: Validate Windows installer syntax
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
       - name: Validate manifests and canonical parity
