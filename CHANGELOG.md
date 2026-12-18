@@ -1,6 +1,8 @@
 # Changelog
 
 ## 1.1.1 — 2026-12-18
+- Added the MIT License and clarified the licensing of contributions and third-party materials.
+
 
 - Corrected platform distribution and architecture documentation to match actual package layouts.
 - Marked Gemini CLI support as legacy/maintenance-only in light of upstream product transition.
