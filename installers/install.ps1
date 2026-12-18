@@ -40,9 +40,6 @@ function Install-Gemini([string]$Source) {
   Write-Log 'Installing the Gemini CLI extension.'
   gemini extensions install $Source --consent
   if ($LASTEXITCODE -ne 0) { throw 'Gemini extension installation failed.' }
-  Write-Log 'Installing the portable skill in Gemini CLI.'
-  gemini skills install (Join-Path $Source '.agents/skills/ui-ux-design-agent')
-  if ($LASTEXITCODE -ne 0) { throw 'Gemini skill installation failed.' }
 }
 function Install-Portable([string]$Source) {
   $destination = if ($Scope -eq 'user') { Join-Path $HOME '.agents/skills/ui-ux-design-agent' } else { Join-Path $Workspace '.agents/skills/ui-ux-design-agent' }
