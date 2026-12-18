@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Native Claude Code distribution for the Universal UI/UX Design Agent",
-    "version": "1.1.0"
+    "version": "1.1.1"
   },
   "plugins": [
     {
       "name": "ui-ux-design-agent",
       "source": "./platforms/claude-plugin",
       "description": "Senior cross-platform UI/UX design specialist",
-      "version": "1.1.0"
+      "version": "1.1.1"
     }
   ]
 }
