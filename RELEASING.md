@@ -10,6 +10,7 @@ This project uses Semantic Versioning. Keep the following version values synchro
 - README version and changelog heading
 
 ## Release checklist
+- Confirm the MIT `LICENSE` file is present and included in repository release source archives.
 
 1. Update the canonical skill and all platform adapters.
 2. Update `VERSION`, all manifests, `CITATION.cff`, and `CHANGELOG.md`.
