@@ -61,7 +61,11 @@ def main() -> int:
     if missing:
         raise FileNotFoundError(f"Claude plugin references missing: {sorted(missing)}")
 
-    gemini_agent = ROOT / "agents/ui-ux-design-agent.md"\n    if not gemini_agent.is_file() or "kind: local" not in gemini_agent.read_text(encoding="utf-8"):\n        raise FileNotFoundError("Gemini extension subagent is missing or malformed")\n\n    for path in (ROOT / "installers/install.ps1", ROOT / "installers/install.sh"):
+    gemini_agent = ROOT / "agents/ui-ux-design-agent.md"
+    if not gemini_agent.is_file() or "kind: local" not in gemini_agent.read_text(encoding="utf-8"):
+        raise FileNotFoundError("Gemini extension subagent is missing or malformed")
+
+    for path in (ROOT / "installers/install.ps1", ROOT / "installers/install.sh"):
         if not path.is_file() or path.stat().st_size == 0:
             raise FileNotFoundError(f"Installer missing or empty: {path}")
 
