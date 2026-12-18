@@ -1,43 +1,54 @@
-# Automated installers
+# Installers
 
-The repository provides native install/update paths for Claude Code and Gemini CLI, plus a portable Agent Skills installer. Each CLI target uses its platform's own package manager; Git and platform authentication are required.
+The repository provides install/update scripts for Claude Code, a legacy Gemini CLI extension, and the portable Agent Skill. These scripts require Git and the relevant host CLI to be installed already.
 
 ## Windows PowerShell
 
 ```powershell
-# Install or update all supported CLI targets and the portable user skill.
+# Install/update all targets (Gemini CLI target is legacy).
 ./installers/install.ps1 -Target all -Scope user
 
-# Install or update only Claude Code.
-./installers/install.ps1 -Target claude
+# Claude Code only.
+./installers/install.ps1 -Target claude -Scope user
 
-# Install or update only Gemini CLI.
+# Legacy Gemini CLI extension only.
 ./installers/install.ps1 -Target gemini
 
-# Install the portable skill into the current workspace.
+# Portable skill in the current workspace.
 ./installers/install.ps1 -Target skills -Scope workspace
-
-# Install the current development branch instead of main.
-./installers/install.ps1 -Target all -Ref automated-platform-installers
 ```
 
 ## macOS / Linux
 
 ```bash
-chmod +x installers/install.sh
 ./installers/install.sh all user
 ./installers/install.sh claude
 ./installers/install.sh gemini
 ./installers/install.sh skills workspace
 ```
 
-Set `UI_UX_AGENT_REF` and `UI_UX_AGENT_REPOSITORY` to select a release branch or repository.
+Set `UI_UX_AGENT_REF` and `UI_UX_AGENT_REPOSITORY` to select a branch/tag or another repository in the Bash installer. PowerShell exposes `-Ref` and `-Repository`.
 
-## Platform support
+## Scope semantics
 
-- **Claude Code:** native marketplace catalog at `.claude-plugin/marketplace.json`; plugin source under `platforms/claude-plugin/`; includes its own skill, all nine references, and a read-only specialist subagent.
-- **Gemini CLI:** root-level `gemini-extension.json`; bundles the skill under `skills/`, context in `GEMINI.md`, and native subagent under `agents/`. Installation enables automatic updates.
-- **Portable Agent Skills:** copies the canonical skill into user or workspace scope.
-- **ChatGPT:** the build pipeline creates an upload-ready skill ZIP. ChatGPT currently requires a user to upload it through **Plugins → Skills → Add → Upload from your computer**; there is no supported unattended account-install command. The separately created private ChatGPT plugin remains managed through Plugin Creator.
+- **Claude Code:** user scope maps to `--scope user`; workspace scope maps to `--scope project`.
+- **Gemini CLI:** the current extension install command is global to the CLI installation. The script's `Scope` parameter does not make Gemini extension installation workspace-scoped.
+- **Portable Agent Skill:** user scope installs under `~/.agents/skills/`; workspace scope installs under the current workspace's `.agents/skills/`.
 
-The scripts do not bypass authentication, workspace trust, security scans, or platform consent prompts. After installation/update, verify using `claude plugin list`, `gemini extensions list`, and `gemini skills list`. Restart active CLI sessions when required.
+## Security and consent
+
+The scripts do not install Claude Code, Gemini CLI, or Git. They do not request credentials, suppress host trust prompts, or grant additional model tools. Review the source before execution. Gemini CLI extension installation must retain its normal consent prompt; do not use the CLI's `--consent` option in unattended setup.
+
+## Verification
+
+After installation, verify with the host's own commands, where supported:
+
+- Claude Code: `claude plugin list`
+- Gemini CLI (legacy): `gemini extensions list`
+- Portable skill: inspect the installed `SKILL.md` and references directory.
+
+Restart active CLI sessions if required. The repository CI validates packaging and static structure; it does not prove that the installer works with every host CLI release or operating system.
+
+## ChatGPT
+
+The package builder creates an upload-ready skill archive. Upload it through the Skills interface when the feature is available to the account/workspace. This is a user-mediated action; the repository installer cannot install a skill into a ChatGPT account.
