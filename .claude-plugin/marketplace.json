@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "ui-ux-design-agent",
-      "source": "./",
+      "source": "./platforms/claude-plugin",
       "description": "Senior cross-platform UI/UX design specialist",
       "version": "1.1.0"
     }
