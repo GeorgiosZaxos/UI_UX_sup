@@ -18,6 +18,16 @@ Include:
 
 Please allow reasonable time for investigation and remediation before public disclosure. Do not send passwords, access tokens, private keys, or unrelated personal data.
 
+## Repository security settings
+
+The maintainer should review **Settings → Code security and analysis** and enable, where available:
+- Dependabot alerts and security updates.
+- Secret scanning and push protection.
+- Private vulnerability reporting.
+- Code scanning using the repository's CodeQL workflow.
+
+These are repository settings and are not enabled merely by adding this policy file or workflow. Review the security dashboard periodically.
+
 ## Scope
 
 Report vulnerabilities involving repository scripts, distribution packages, manifests, supply-chain configuration, or agent instructions that could materially compromise users or their systems.
