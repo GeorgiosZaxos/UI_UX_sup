@@ -43,9 +43,9 @@ def main() -> int:
     archive(output, "ui-ux-design-agent-chatgpt-skill.zip",
             [".agents/skills/ui-ux-design-agent"], "ui-ux-design-agent")
     archive(output, "ui-ux-design-agent-claude-plugin.zip",
-            [".claude-plugin", "skills", "agents"], "ui-ux-design-agent")
+            [".claude-plugin/marketplace.json", "platforms/claude-plugin"], "ui-ux-design-agent")
     archive(output, "ui-ux-design-agent-gemini-extension.zip",
-            ["gemini-extension.json", "GEMINI.md", "skills", ".gemini/agents"],
+            ["gemini-extension.json", "GEMINI.md", "skills", "agents"],
             "ui-ux-design-agent")
     LOG.info("All installable packages built successfully.")
     return 0
