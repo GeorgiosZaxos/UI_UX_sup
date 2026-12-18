@@ -21,3 +21,14 @@ You can also copy the skill directory to %USERPROFILE%/.gemini/skills/ui-ux-desi
 Official documentation:
 - https://geminicli.com/docs/cli/skills/
 - https://geminicli.com/docs/core/subagents/
+
+
+## Native extension package
+
+The repository also includes a root-level extension package containing `gemini-extension.json`, `GEMINI.md`, `skills/`, and `agents/`. Install it from a terminal with:
+
+```bash
+gemini extensions install https://github.com/GeorgiosZaxos/UI_UX_sup --ref main
+```
+
+Review and approve the host's normal consent prompt. This is a legacy compatibility adapter while the upstream Gemini CLI product transitions; no Antigravity or successor-product compatibility is implied. See [the extension reference](https://geminicli.com/docs/extensions/reference/) and [the support matrix](../README.md).

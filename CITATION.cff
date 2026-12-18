@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use or adapt this project in research or professional work, please cite the repository."
+title: "UI/UX Design Agent"
+type: software
+authors:
+  - family-names: Zachos
+    given-names: Georgios
+repository-code: "https://github.com/GeorgiosZaxos/UI_UX_sup"
+version: 1.1.1

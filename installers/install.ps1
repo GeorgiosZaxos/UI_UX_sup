@@ -3,7 +3,7 @@
 .SYNOPSIS
   Install or update the UI/UX Design Agent for Claude Code, Gemini CLI, or portable Agent Skills hosts.
 .DESCRIPTION
-  Uses native platform installers for remote installs and clones the repository only for portable skill copies.
+  Uses native platform installers for remote installs and stages portable skill updates before replacement.
 #>
 [CmdletBinding()]
 param(
@@ -14,9 +14,14 @@ param(
   [string]$Ref = 'main'
 )
 $ErrorActionPreference = 'Stop'
-function Write-Log([string]$Message) { Write-Host "[ui-ux-agent] $Message" }
+
+function Write-Log([string]$Message) {
+  Write-Host "[ui-ux-agent] $Message"
+}
 function Require-Command([string]$Name) {
-  if (-not (Get-Command $Name -ErrorAction SilentlyContinue)) { throw "Required command '$Name' was not found on PATH." }
+  if (-not (Get-Command $Name -ErrorAction SilentlyContinue)) {
+    throw "Required command '$Name' was not found on PATH."
+  }
 }
 function Get-Source {
   $temp = Join-Path ([IO.Path]::GetTempPath()) ("ui-ux-agent-" + [guid]::NewGuid().ToString('N'))
@@ -56,18 +61,48 @@ function Install-Gemini {
     gemini extensions update ui-ux-design-agent
   }
   else {
-    Write-Log 'Installing Gemini CLI extension with automatic updates enabled.'
-    gemini extensions install $Repository --ref $Ref --auto-update --consent
+    Write-Log 'Installing Gemini CLI extension; review and approve the host consent prompt.'
+    # Do not pass --consent: users must see the host's extension security prompt.
+    gemini extensions install $Repository --ref $Ref --auto-update
   }
   if ($LASTEXITCODE -ne 0) { throw 'Gemini extension install/update failed.' }
 }
 function Install-Portable([string]$Source) {
-  $destination = if ($Scope -eq 'user') { Join-Path $HOME '.agents/skills/ui-ux-design-agent' } else { Join-Path $Workspace '.agents/skills/ui-ux-design-agent' }
-  New-Item -ItemType Directory -Force -Path (Split-Path $destination) | Out-Null
-  if (Test-Path $destination) { Remove-Item -Recurse -Force $destination }
-  Copy-Item -Recurse (Join-Path $Source '.agents/skills/ui-ux-design-agent') $destination
-  Write-Log "Installed portable Agent Skill at $destination"
+  $destination = if ($Scope -eq 'user') {
+    Join-Path $HOME '.agents/skills/ui-ux-design-agent'
+  } else {
+    Join-Path $Workspace '.agents/skills/ui-ux-design-agent'
+  }
+  $parent = Split-Path $destination -Parent
+  New-Item -ItemType Directory -Force -Path $parent | Out-Null
+  $suffix = [guid]::NewGuid().ToString('N')
+  $staging = "$destination.stage.$suffix"
+  $backup = "$destination.backup.$suffix"
+  $backupCreated = $false
+  try {
+    # Stage a complete copy before replacing the installed skill.
+    Copy-Item -Recurse (Join-Path $Source '.agents/skills/ui-ux-design-agent') $staging
+    if (Test-Path $destination) {
+      Move-Item $destination $backup
+      $backupCreated = $true
+    }
+    Move-Item $staging $destination
+    if ($backupCreated) { Remove-Item -Recurse -Force $backup }
+    Write-Log "Installed portable Agent Skill at $destination"
+  }
+  catch {
+    # Restore the previous installation if promotion of the staged copy fails.
+    if ($backupCreated -and (Test-Path $backup) -and -not (Test-Path $destination)) {
+      Move-Item $backup $destination
+    }
+    throw
+  }
+  finally {
+    if (Test-Path $staging) { Remove-Item -Recurse -Force $staging -ErrorAction SilentlyContinue }
+    if (Test-Path $backup) { Remove-Item -Recurse -Force $backup -ErrorAction SilentlyContinue }
+  }
 }
+
 $source = $null
 try {
   if ($Target -in @('claude','all')) { Install-Claude }
@@ -83,5 +118,7 @@ catch {
   exit 1
 }
 finally {
-  if ($source -and (Test-Path $source)) { Remove-Item -Recurse -Force $source -ErrorAction SilentlyContinue }
+  if ($source -and (Test-Path $source)) {
+    Remove-Item -Recurse -Force $source -ErrorAction SilentlyContinue
+  }
 }

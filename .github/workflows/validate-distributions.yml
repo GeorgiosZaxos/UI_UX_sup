@@ -2,27 +2,109 @@ name: Validate and package agent distributions
 
 on:
   push:
-    branches: [main, automated-platform-installers]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  validate-and-package:
+  validate-linux:
+    name: Validate and package (Ubuntu / Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.14"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - name: Validate native manifests and payloads
+          python-version: ${{ matrix.python-version }}
+      - name: Compile Python tooling
+        run: python -m compileall -q scripts
+      - name: Validate manifests and canonical parity
         run: python scripts/validate_distribution.py
-      - name: Check shell installer syntax
+      - name: Check Bash installer syntax
         run: bash -n installers/install.sh
       - name: Build platform packages
         run: python scripts/package_distributions.py --output dist
+      - name: Verify reproducible package output
+        run: |
+          python scripts/package_distributions.py --output dist-repeat
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+
+          first = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in Path("dist").glob("*.zip")}
+          second = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in Path("dist-repeat").glob("*.zip")}
+          assert first == second, "Package archives are not reproducible"
+          PY
+      - name: Verify generated ZIP archives
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          archives = sorted(Path("dist").glob("*.zip"))
+          assert len(archives) == 3, f"Expected 3 archives, found {len(archives)}"
+          expected = {
+              "ui-ux-design-agent-chatgpt-skill.zip": {
+                  "SKILL.md",
+                  "references/AGENT_SPECIFICATION.md",
+                  "references/AI_AGENT_INTEGRATION_CONTRACT.md",
+              },
+              "ui-ux-design-agent-claude-marketplace.zip": {
+                  "ui-ux-design-agent/.claude-plugin/marketplace.json",
+                  "ui-ux-design-agent/platforms/claude-plugin/.claude-plugin/plugin.json",
+              },
+              "ui-ux-design-agent-gemini-extension.zip": {
+                  "ui-ux-design-agent/gemini-extension.json",
+                  "ui-ux-design-agent/GEMINI.md",
+                  "ui-ux-design-agent/skills/ui-ux-design-agent/SKILL.md",
+              },
+          }
+          for archive in archives:
+              with ZipFile(archive) as bundle:
+                  bad_member = bundle.testzip()
+                  assert bad_member is None, f"{archive}: corrupt member {bad_member}"
+                  names = set(bundle.namelist())
+                  assert names, f"{archive}: empty archive"
+                  missing = expected[archive.name] - names
+                  assert not missing, f"{archive}: missing entries {sorted(missing)}"
+              print(f"Verified {archive}")
+          PY
       - name: Upload installable packages
         uses: actions/upload-artifact@v4
         with:
           name: ui-ux-design-agent-platform-packages
           path: dist/*.zip
           if-no-files-found: error
+
+  validate-windows:
+    name: Validate Windows installer syntax
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Validate manifests and canonical parity
+        run: python scripts/validate_distribution.py
+      - name: Parse PowerShell installer
+        shell: powershell
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            (Resolve-Path "installers/install.ps1"),
+            [ref]$tokens,
+            [ref]$errors
+          ) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Error $_ }
+            exit 1
+          }
+          Write-Host "PowerShell installer syntax is valid."
+      - name: Build platform packages
+        run: python scripts/package_distributions.py --output dist

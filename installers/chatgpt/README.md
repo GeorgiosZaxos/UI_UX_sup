@@ -1,14 +1,23 @@
 # ChatGPT installation
 
-ChatGPT supports uploaded Agent Skills and privately installed plugins, but it does not expose a supported public command-line API for silently installing a skill into a user's account. The ChatGPT target is therefore packaged for one-step upload rather than falsely claiming unattended account installation.
+The portable ChatGPT Skill is generated from the canonical source in `.agents/skills/ui-ux-design-agent/`.
 
-## Install the portable skill
+## Build and upload
 
-1. Download the `ui-ux-design-agent-chatgpt-skill.zip` release asset.
-2. In ChatGPT, open **Plugins → Skills → Add → Upload from your computer**.
-3. Select the ZIP and wait for the platform scan to finish.
-4. Install or enable the skill as permitted by the account/workspace.
+From the repository root:
 
-## Existing private plugin
+```bash
+python scripts/validate_distribution.py
+python scripts/package_distributions.py --output dist
+```
 
-The ChatGPT plugin distribution is maintained separately from this repository and is updated through the Plugin Creator workflow. A ZIP upload does not install or update a ChatGPT plugin automatically.
+Upload `dist/ui-ux-design-agent-chatgpt-skill.zip` through the ChatGPT Skills interface when that feature is available to the account or workspace. The ZIP must contain `SKILL.md` and `references/` at its root.
+
+## Existing private ChatGPT plugin
+
+The separately created private ChatGPT plugin is not the same artifact as the uploaded Agent Skill. Building or uploading the Skill ZIP does not update that plugin. Maintain and verify the private plugin through its own supported plugin-management workflow.
+
+## Availability
+
+Feature availability and workspace permissions can vary. Follow the current in-product instructions and official help documentation:
+- https://help.openai.com/en/articles/20001066-skills-in-chatgpt

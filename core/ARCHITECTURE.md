@@ -1,16 +1,24 @@
 # Repository architecture
 
-## Source-of-truth policy
+## Source of truth
 
-The portable skill at .agents/skills/ui-ux-design-agent/ is the canonical distributable. Its SKILL.md contains concise operational instructions; its references/ directory contains the full standards and agent specification.
+The canonical portable skill is:
 
-Platform-specific files are adapters, not independent design systems:
-- Claude Code: .claude/skills/ mirrors the canonical skill for native discovery; .claude/agents/ defines its specialist subagent.
-- Gemini CLI: .agents/skills/ is the shared Agent Skills location; .gemini/agents/ defines its specialist subagent.
-- ChatGPT: upload a ZIP of the canonical skill directory where the ChatGPT Skills feature is available.
-- Other tools: install the canonical Agent Skills directory using that tool's documented discovery mechanism.
+`.agents/skills/ui-ux-design-agent/`
 
-When updating the agent, edit the canonical skill and references first, then regenerate the Claude mirror and ChatGPT ZIP. Keep the adapters aligned with the canonical files.
+It contains the primary `SKILL.md` and the complete reference library. All platform-specific copies are distribution adapters. Edit the canonical source first, then synchronize platform copies.
+
+## Distribution layout
+
+- **Portable Agent Skills:** `.agents/skills/ui-ux-design-agent/`
+- **Claude Code project adapter:** `.claude/skills/` and `.claude/agents/`
+- **Claude Code marketplace:** `.claude-plugin/marketplace.json`
+- **Claude Code plugin:** `platforms/claude-plugin/.claude-plugin/plugin.json`, `platforms/claude-plugin/skills/`, and `platforms/claude-plugin/agents/`
+- **Gemini CLI workspace adapter:** canonical skill discovery through `.agents/skills/` and local subagent in `.gemini/agents/`
+- **Gemini CLI extension:** root `gemini-extension.json`, root `GEMINI.md`, `skills/`, and `agents/`
+- **ChatGPT:** generated ZIP with `SKILL.md` and `references/` at archive root; upload is performed by the account holder through the product UI.
+
+The Gemini CLI adapter is considered legacy/maintenance-only while the upstream product transitions. See `distribution/README.md`.
 
 ## Precedence
 
@@ -22,6 +30,15 @@ When updating the agent, edit the canonical skill and references first, then reg
 
 Conflicts must be stated and resolved explicitly. Do not silently discard a higher-priority requirement.
 
-## Scope
+## Scope and trust boundaries
 
-Documentation-first, no executable code is required. The agent can produce implementation-ready design specifications without implementing application code.
+This repository distributes agent instructions and reference documentation. It is not a UI framework, a runtime application, or a guarantee that every host exposes identical tools or capabilities.
+
+The agent defaults to read-only design, specification, and review. It must not claim to have inspected or tested an interface without relevant evidence and tools. Platform adapters must not silently expand tool permissions or bypass host authentication, consent, or workspace-trust controls.
+
+## Release integrity
+
+- Keep the version in `VERSION` aligned with native platform manifests and release tags.
+- Validate canonical/adapter content parity before packaging.
+- Build archives from repository source; do not hand-edit generated ZIPs.
+- Record actual host/OS test coverage separately from static validation.
