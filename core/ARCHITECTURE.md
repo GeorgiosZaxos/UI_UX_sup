@@ -11,8 +11,10 @@ It contains the primary `SKILL.md` and the complete reference library. All platf
 ## Distribution layout
 
 - **Portable Agent Skills:** `.agents/skills/ui-ux-design-agent/`
+- **Claude Code project adapter:** `.claude/skills/` and `.claude/agents/`
 - **Claude Code marketplace:** `.claude-plugin/marketplace.json`
 - **Claude Code plugin:** `platforms/claude-plugin/.claude-plugin/plugin.json`, `platforms/claude-plugin/skills/`, and `platforms/claude-plugin/agents/`
+- **Gemini CLI workspace adapter:** canonical skill discovery through `.agents/skills/` and local subagent in `.gemini/agents/`
 - **Gemini CLI extension:** root `gemini-extension.json`, root `GEMINI.md`, `skills/`, and `agents/`
 - **ChatGPT:** generated ZIP of the canonical skill directory; upload is performed by the account holder through the product UI.
 
