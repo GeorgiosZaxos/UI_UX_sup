@@ -1,49 +1,100 @@
 # UI/UX Design Agent
 
-A platform-, framework-, vendor-, and model-agnostic UI/UX design specialist.
+[![Validate and package](https://github.com/GeorgiosZaxos/UI_UX_sup/actions/workflows/validate-distributions.yml/badge.svg?branch=main)](https://github.com/GeorgiosZaxos/UI_UX_sup/actions/workflows/validate-distributions.yml)
+[![Release](https://img.shields.io/github/v/release/GeorgiosZaxos/UI_UX_sup?display_name=tag)](https://github.com/GeorgiosZaxos/UI_UX_sup/releases)
+[![License](https://img.shields.io/badge/license-not_yet_granted-lightgrey)](#license-and-reuse)
 
-**Release:** 1.1.0  
-**Guidelines baseline:** UI/UX Principles 2.1 / Cross-Platform Guideline Pack 1.0
+A platform-, framework-, vendor-, and model-agnostic UI/UX design specialist for product discovery, interface design, UX audits, redesigns, accessibility, design systems, and developer handoffs.
 
-## What is included
+**Current project version:** 1.1.0  
+**Guidelines baseline:** UI/UX Principles 2.1 / Cross-Platform Guideline Pack 1.0  
+**Default mode:** design, specification, and review—not application implementation.
 
-- A portable Agent Skill with complete references.
-- Universal operating specification and integration contract.
-- Platform guidelines for web, desktop, smartphones, and tablets/foldables.
-- Shared design-system and accessibility standards.
-- Native Claude Code and Gemini CLI subagent adapters.
-- ChatGPT Skills upload instructions and portable Agent Skills installation guidance.
+## What it does
 
-## Quick start
+- Converts product goals and requirements into user journeys, information architecture, screen specifications, and interaction contracts.
+- Reviews existing interfaces and prioritises usability, accessibility, consistency, and platform-convention issues.
+- Specifies responsive and adaptive behaviour across web, desktop, mobile, tablet, foldable, and hybrid environments.
+- Defines design tokens, component rules, states, validation behaviour, edge cases, and testable acceptance criteria.
+- Separates verified observations, source-backed facts, assumptions, recommendations, and unresolved decisions.
 
-- **Claude Code:** invoke `/ui-ux-design-agent` or delegate to `ui-ux-design-agent`.
-- **Gemini CLI:** confirm discovery with `/skills list`, then delegate with `@ui-ux-design-agent`.
-- **ChatGPT:** upload a ZIP of the canonical skill directory where the Skills feature is enabled for your account/workspace.
-- **Other compatible tools:** install `.agents/skills/ui-ux-design-agent/` in the host's documented skill directory.
+The agent must not claim to have tested an interface unless it actually used an available browser, device, or test environment.
 
-See [distribution/README.md](distribution/README.md) for target guidance and [installers/README.md](installers/README.md) for automated installation. Run `python scripts/validate_distribution.py` to validate manifests and package contents.
+## Supported distributions
+
+| Host | Distribution | Status |
+|---|---|---|
+| Portable Agent Skills hosts | Canonical skill under `.agents/skills/ui-ux-design-agent/` | Primary, host-agnostic |
+| Claude Code | Native marketplace plugin, skill, and read-only subagent under `platforms/claude-plugin/` | Supported; verify against current Claude Code CLI |
+| Gemini CLI | Native extension under repository root | Legacy compatibility; Gemini CLI's product status is changing. See [platform notes](distribution/README.md) |
+| ChatGPT | Upload-ready skill ZIP | User-mediated upload; availability depends on account/workspace |
+
+## Quick installation
+
+### Windows PowerShell
+
+```powershell
+# Install/update Claude Code, Gemini CLI (legacy), and the portable user skill.
+./installers/install.ps1 -Target all -Scope user
+
+# Install only the portable skill in the current project.
+./installers/install.ps1 -Target skills -Scope workspace
+```
+
+### macOS / Linux
+
+```bash
+./installers/install.sh all user
+./installers/install.sh skills workspace
+```
+
+The installer uses Git and the relevant host CLI. It does not install those host applications or bypass their authentication and trust prompts. Review [installation details](installers/README.md) before running it.
+
+### ChatGPT
+
+Build the skill ZIP using the packaging instructions below, then upload it through the Skills interface if that capability is available to your account or workspace. This step is not unattended.
+
+## Build and validate locally
+
+Requires Python 3.10+ and Git. The repository has no runtime application dependencies.
+
+```bash
+python scripts/validate_distribution.py
+python scripts/package_distributions.py --output dist
+```
+
+The CI workflow validates manifests and package contents, checks the Bash installer syntax, and uploads the generated ZIP packages as workflow artifacts. A successful CI run is not proof that installation was exercised against every host CLI or operating system.
 
 ## Repository map
 
 | Path | Purpose |
 |---|---|
 | `.agents/skills/ui-ux-design-agent/` | Canonical portable skill and nine reference documents |
-| `platforms/claude-plugin/` | Self-contained native Claude Code plugin, skill and subagent |
+| `platforms/claude-plugin/` | Self-contained Claude Code plugin, skill, references, and subagent |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace catalog |
-| `gemini-extension.json`, `skills/`, `agents/` | Native Gemini CLI extension, bundled skill and subagent |
-| `core/` | Architecture and distribution conformance rules |
-| `distribution/`, `installers/` | Platform guides and automated install/update scripts |
+| `gemini-extension.json`, `GEMINI.md`, `skills/`, `agents/` | Gemini CLI extension payload |
+| `core/` | Architecture and integration contracts |
+| `distribution/`, `installers/` | Distribution guidance and install/update scripts |
+| `scripts/` | Validation and reproducible package generation |
 
-## Operating boundaries
+See [architecture](core/ARCHITECTURE.md), [distribution guidance](distribution/README.md), [installer guide](installers/README.md), and [changelog](CHANGELOG.md).
 
-The agent specialises in product UX, interaction design, information architecture, visual-system guidance, accessibility, responsive/adaptive behaviour, and design QA. It produces design specifications, audits, recommendations, acceptance criteria, and developer handoffs.
+## Design principles and operating boundaries
 
-It does not generate application implementation code by default. It must not claim to have tested an interface unless it actually used an available browser, device, or testing environment. It must distinguish verified observations from assumptions and recommendations.
+The canonical skill and its references define the source of truth. Platform packages are adapters and must remain aligned with that source. The agent defaults to design specifications, audits, recommendations, acceptance criteria, and developer handoffs. It does not generate application implementation code unless explicitly requested.
 
-## Source of truth
+It must preserve user-provided source terminology, identify uncertainty, avoid unsupported accessibility-conformance claims, and respect applicable law, safety, platform conventions, and user requirements.
 
-The canonical skill and reference documents are stored under `.agents/skills/ui-ux-design-agent/`. Claude's native skill entry point is an adapter. Keep all platform adapters aligned with the portable skill.
+## Contributing and security
 
-See [core/ARCHITECTURE.md](core/ARCHITECTURE.md), [CHANGELOG.md](CHANGELOG.md), [VERSION](VERSION), and the platform installation guides under `distribution/`.
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes.
+- Follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+- Report security issues using the process in [SECURITY.md](SECURITY.md); do not publish exploit details in a public issue.
 
-**No executable application runtime is required.** The repository contains agent instructions and reference documentation, plus small installation and validation scripts for native platform distribution.
+## License and reuse
+
+**No open-source license has been granted in this repository yet.** Public visibility does not itself grant permission to copy, modify, redistribute, or create derivative works. Please do not assume MIT, Apache-2.0, or another license applies. A license must be selected by the repository owner before the project can be represented as openly licensed.
+
+## Maintainer notes
+
+This is an agent-instructions and documentation project, not a standalone UI framework or executable application. Host capabilities, agent discovery rules, and CLI commands can change independently; verify platform-specific instructions against the official documentation before each release.
