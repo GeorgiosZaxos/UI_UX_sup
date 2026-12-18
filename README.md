@@ -2,7 +2,7 @@
 
 A platform-, framework-, vendor-, and model-agnostic UI/UX design specialist.
 
-**Release:** 1.0.0  
+**Release:** 1.1.0  
 **Guidelines baseline:** UI/UX Principles 2.1 / Cross-Platform Guideline Pack 1.0
 
 ## What is included
@@ -28,11 +28,11 @@ See [distribution/README.md](distribution/README.md) for target guidance and [in
 | Path | Purpose |
 |---|---|
 | `.agents/skills/ui-ux-design-agent/` | Canonical portable skill and nine reference documents |
-| `.claude/skills/ui-ux-design-agent/` | Claude Code native skill entry point |
-| `.claude/agents/` | Claude Code read-only planning subagent |
-| `.gemini/agents/` | Gemini CLI local subagent |
+| `platforms/claude-plugin/` | Self-contained native Claude Code plugin, skill and subagent |
+| `.claude-plugin/marketplace.json` | Claude Code marketplace catalog |
+| `gemini-extension.json`, `skills/`, `agents/` | Native Gemini CLI extension, bundled skill and subagent |
 | `core/` | Architecture and distribution conformance rules |
-| `distribution/` | Platform-specific installation instructions |
+| `distribution/`, `installers/` | Platform guides and automated install/update scripts |
 
 ## Operating boundaries
 
