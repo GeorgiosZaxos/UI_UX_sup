@@ -7,8 +7,10 @@ This repository maintains one canonical Agent Skill and platform-specific adapte
 | Host | Payload | Install route | Support status |
 |---|---|---|---|
 | Portable Agent Skills hosts | `.agents/skills/ui-ux-design-agent/` | Copy into the host's documented skill directory | Primary |
-| Claude Code | `platforms/claude-plugin/` plus `.claude-plugin/marketplace.json` | Claude Code marketplace/plugin CLI | Supported; CLI behaviour must be checked against current official docs |
-| Gemini CLI | Root `gemini-extension.json`, `GEMINI.md`, `skills/`, and `agents/` | `gemini extensions install` | Legacy/maintenance only |
+| Claude Code project | `.claude/skills/` and `.claude/agents/` | Copy repository's `.claude/` directory into a project | Supported |
+| Claude Code marketplace | `.claude-plugin/marketplace.json` and `platforms/claude-plugin/` | Claude Code marketplace/plugin CLI | Supported; verify current CLI |
+| Gemini CLI workspace | `.agents/skills/` and `.gemini/agents/` | Open the repository as a trusted workspace | Legacy/maintenance only |
+| Gemini CLI extension | Root `gemini-extension.json`, `GEMINI.md`, `skills/`, and `agents/` | `gemini extensions install` | Legacy/maintenance only |
 | ChatGPT | ZIP containing the canonical skill directory | Upload through the Skills UI where enabled | User-mediated |
 
 ## Gemini CLI lifecycle notice
@@ -23,8 +25,10 @@ References:
 ## Package contents
 
 - **Portable skill:** `SKILL.md` and all nine files in `references/`.
-- **Claude Code:** marketplace catalog plus the self-contained plugin directory, plugin manifest, skill, references, and read-only subagent.
-- **Gemini CLI:** extension manifest, context file, skill, references, and local subagent.
+- **Claude Code project:** `.claude/` contains the project skill and read-only subagent.
+- **Claude Code marketplace:** catalog plus the self-contained plugin directory, plugin manifest, skill, references, and read-only subagent.
+- **Gemini CLI workspace:** `.gemini/agents/` contains the workspace-local subagent; the portable skill is under `.agents/skills/`.
+- **Gemini CLI extension:** extension manifest, context file, skill, references, and extension-local subagent.
 - **ChatGPT:** the canonical skill directory packaged as a ZIP with a stable top-level directory.
 
 Build all archives with:
