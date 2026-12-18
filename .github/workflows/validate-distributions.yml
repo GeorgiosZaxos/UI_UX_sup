@@ -1,4 +1,4 @@
-name: Validate agent distributions
+name: Validate and package agent distributions
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  validate:
+  validate-and-package:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,3 +18,11 @@ jobs:
         run: python scripts/validate_distribution.py
       - name: Check shell installer syntax
         run: bash -n installers/install.sh
+      - name: Build platform packages
+        run: python scripts/package_distributions.py --output dist
+      - name: Upload installable packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-ux-design-agent-platform-packages
+          path: dist/*.zip
+          if-no-files-found: error
