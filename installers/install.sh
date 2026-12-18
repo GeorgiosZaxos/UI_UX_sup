@@ -24,7 +24,6 @@ fi
 if [[ "$TARGET" == gemini || "$TARGET" == all ]]; then
   need gemini
   gemini extensions install "$SRC" --consent
-  gemini skills install "$SRC/.agents/skills/ui-ux-design-agent"
 fi
 if [[ "$TARGET" == skills || "$TARGET" == all ]]; then
   if [[ "$SCOPE" == user ]]; then DEST="$HOME/.agents/skills/ui-ux-design-agent"; else DEST="$PWD/.agents/skills/ui-ux-design-agent"; fi
