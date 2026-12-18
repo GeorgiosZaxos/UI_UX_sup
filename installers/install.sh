@@ -9,27 +9,49 @@ log(){ printf '[ui-ux-agent] %s\n' "$*"; }
 need(){ command -v "$1" >/dev/null 2>&1 || { log "Required command not found: $1"; exit 127; }; }
 [[ "$TARGET" =~ ^(claude|gemini|skills|all)$ ]] || { echo 'Usage: install.sh [claude|gemini|skills|all] [user|workspace]' >&2; exit 2; }
 [[ "$SCOPE" =~ ^(user|workspace)$ ]] || { echo 'Scope must be user or workspace.' >&2; exit 2; }
-WORKDIR="$(mktemp -d)"
-cleanup(){ rm -rf "$WORKDIR"; }
-trap cleanup EXIT
-need git
-log "Cloning $REPO ($REF)"
-git clone --depth 1 --branch "$REF" "$REPO" "$WORKDIR/source"
-SRC="$WORKDIR/source"
-if [[ "$TARGET" == claude || "$TARGET" == all ]]; then
+install_claude(){
   need claude
-  claude plugin marketplace add "$SRC"
-  claude plugin install 'ui-ux-design-agent@ui-ux-design-agent-marketplace'
-fi
-if [[ "$TARGET" == gemini || "$TARGET" == all ]]; then
+  local scope='user'
+  [[ "$SCOPE" == workspace ]] && scope='project'
+  local marketplaces
+  marketplaces="$(claude plugin marketplace list)"
+  if ! grep -q 'ui-ux-design-agent-marketplace' <<<"$marketplaces"; then
+    log 'Adding remote Claude Code marketplace.'
+    claude plugin marketplace add "$REPO"
+  else
+    claude plugin marketplace update ui-ux-design-agent-marketplace
+  fi
+  log "Updating or installing Claude plugin (scope: $scope)."
+  if ! claude plugin update "ui-ux-design-agent@ui-ux-design-agent-marketplace" --scope "$scope"; then
+    claude plugin install "ui-ux-design-agent@ui-ux-design-agent-marketplace" --scope "$scope"
+  fi
+}
+install_gemini(){
   need gemini
-  gemini extensions install "$SRC" --consent
-fi
-if [[ "$TARGET" == skills || "$TARGET" == all ]]; then
-  if [[ "$SCOPE" == user ]]; then DEST="$HOME/.agents/skills/ui-ux-design-agent"; else DEST="$PWD/.agents/skills/ui-ux-design-agent"; fi
-  mkdir -p "$(dirname "$DEST")"
-  rm -rf "$DEST"
-  cp -R "$SRC/.agents/skills/ui-ux-design-agent" "$DEST"
-  log "Installed portable skill at $DEST"
-fi
-log 'Installation completed. Restart active CLI sessions if required.'
+  local installed
+  installed="$(gemini extensions list)"
+  if grep -q 'ui-ux-design-agent' <<<"$installed"; then
+    log 'Updating Gemini CLI extension.'
+    gemini extensions update ui-ux-design-agent
+  else
+    log 'Installing Gemini CLI extension with automatic updates enabled.'
+    gemini extensions install "$REPO" --ref "$REF" --auto-update --consent
+  fi
+}
+install_portable(){
+  need git
+  local temp destination
+  temp="$(mktemp -d)"
+  trap 'rm -rf "$temp"' RETURN
+  log "Cloning $REPO ($REF) for portable skill installation."
+  git clone --depth 1 --branch "$REF" "$REPO" "$temp/source"
+  if [[ "$SCOPE" == user ]]; then destination="$HOME/.agents/skills/ui-ux-design-agent"; else destination="$PWD/.agents/skills/ui-ux-design-agent"; fi
+  mkdir -p "$(dirname "$destination")"
+  rm -rf "$destination"
+  cp -R "$temp/source/.agents/skills/ui-ux-design-agent" "$destination"
+  log "Installed portable skill at $destination"
+}
+[[ "$TARGET" == claude || "$TARGET" == all ]] && install_claude
+[[ "$TARGET" == gemini || "$TARGET" == all ]] && install_gemini
+[[ "$TARGET" == skills || "$TARGET" == all ]] && install_portable
+log 'Installation/update completed. Restart active CLI sessions if required.'
