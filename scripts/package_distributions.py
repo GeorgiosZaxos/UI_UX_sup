@@ -42,7 +42,7 @@ def main() -> int:
 
     archive(output, "ui-ux-design-agent-chatgpt-skill.zip",
             [".agents/skills/ui-ux-design-agent"], "ui-ux-design-agent")
-    archive(output, "ui-ux-design-agent-claude-plugin.zip",
+    archive(output, "ui-ux-design-agent-claude-marketplace.zip",
             [".claude-plugin/marketplace.json", "platforms/claude-plugin"], "ui-ux-design-agent")
     archive(output, "ui-ux-design-agent-gemini-extension.zip",
             ["gemini-extension.json", "GEMINI.md", "skills", "agents"],
