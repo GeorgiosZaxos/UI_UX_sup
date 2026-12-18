@@ -21,7 +21,7 @@ A platform-, framework-, vendor-, and model-agnostic UI/UX design specialist.
 - **ChatGPT:** upload a ZIP of the canonical skill directory where the Skills feature is enabled for your account/workspace.
 - **Other compatible tools:** install `.agents/skills/ui-ux-design-agent/` in the host's documented skill directory.
 
-See [distribution/README.md](distribution/README.md) for all targets and installation guides.
+See [distribution/README.md](distribution/README.md) for target guidance and [installers/README.md](installers/README.md) for automated installation. Run `python scripts/validate_distribution.py` to validate manifests and package contents.
 
 ## Repository map
 
@@ -46,4 +46,4 @@ The canonical skill and reference documents are stored under `.agents/skills/ui-
 
 See [core/ARCHITECTURE.md](core/ARCHITECTURE.md), [CHANGELOG.md](CHANGELOG.md), [VERSION](VERSION), and the platform installation guides under `distribution/`.
 
-**No executable application code is required.** This repository contains agent instructions, reference documentation, and declarative platform metadata.
+**No executable application application runtime is required.** The repository contains agent instructions and reference documentation, plus small installation and validation scripts for native platform distribution.
