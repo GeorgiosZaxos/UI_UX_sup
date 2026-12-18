@@ -25,8 +25,10 @@ The agent must not claim to have tested an interface unless it actually used an 
 | Host | Distribution | Status |
 |---|---|---|
 | Portable Agent Skills hosts | Canonical skill under `.agents/skills/ui-ux-design-agent/` | Primary, host-agnostic |
-| Claude Code | Native marketplace plugin, skill, and read-only subagent under `platforms/claude-plugin/` | Supported; verify against current Claude Code CLI |
-| Gemini CLI | Native extension under repository root | Legacy compatibility; Gemini CLI's product status is changing. See [platform notes](distribution/README.md) |
+| Claude Code — project | `.claude/skills/` and `.claude/agents/` | Supported project adapter |
+| Claude Code — marketplace | Native plugin under `platforms/claude-plugin/` | Supported; verify against current CLI |
+| Gemini CLI — workspace | `.agents/skills/` and `.gemini/agents/` | Legacy/maintenance only |
+| Gemini CLI — extension | Root manifest, `GEMINI.md`, `skills/`, and `agents/` | Legacy/maintenance only |
 | ChatGPT | Upload-ready skill ZIP | User-mediated upload; availability depends on account/workspace |
 
 ## Quick installation
@@ -70,8 +72,10 @@ The CI workflow validates manifests and package contents, checks the Bash instal
 | Path | Purpose |
 |---|---|
 | `.agents/skills/ui-ux-design-agent/` | Canonical portable skill and nine reference documents |
-| `platforms/claude-plugin/` | Self-contained Claude Code plugin, skill, references, and subagent |
+| `.claude/skills/`, `.claude/agents/` | Claude Code project-level skill and subagent |
+| `platforms/claude-plugin/` | Self-contained Claude Code marketplace plugin |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace catalog |
+| `.gemini/agents/` | Gemini CLI workspace-level local subagent |
 | `gemini-extension.json`, `GEMINI.md`, `skills/`, `agents/` | Gemini CLI extension payload |
 | `core/` | Architecture and integration contracts |
 | `distribution/`, `installers/` | Distribution guidance and install/update scripts |
