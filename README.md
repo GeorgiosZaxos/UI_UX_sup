@@ -1,6 +1,7 @@
 # UI/UX Design Agent
 
 [![Validate and package](https://github.com/GeorgiosZaxos/UI_UX_sup/actions/workflows/validate-distributions.yml/badge.svg?branch=main)](https://github.com/GeorgiosZaxos/UI_UX_sup/actions/workflows/validate-distributions.yml)
+[![CodeQL](https://github.com/GeorgiosZaxos/UI_UX_sup/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/GeorgiosZaxos/UI_UX_sup/actions/workflows/codeql.yml)
 [![License](https://img.shields.io/badge/license-not_yet_granted-lightgrey)](#license-and-reuse)
 
 A platform-, framework-, vendor-, and model-agnostic UI/UX design specialist for product discovery, interface design, UX audits, redesigns, accessibility, design systems, and developer handoffs.
@@ -80,7 +81,7 @@ The CI workflow validates manifests and package contents, checks the Bash instal
 | `distribution/`, `installers/` | Distribution guidance and install/update scripts |
 | `scripts/` | Validation and reproducible package generation |
 
-See [architecture](core/ARCHITECTURE.md), [distribution guidance](distribution/README.md), [installer guide](installers/README.md), and [changelog](CHANGELOG.md).
+See [architecture](core/ARCHITECTURE.md), [distribution guidance](distribution/README.md), [installer guide](installers/README.md), [release process](RELEASING.md), and [changelog](CHANGELOG.md).
 
 ## Design principles and operating boundaries
 
