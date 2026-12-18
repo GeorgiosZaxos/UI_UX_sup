@@ -95,9 +95,11 @@ It must preserve user-provided source terminology, identify uncertainty, avoid u
 - Follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 - Report security issues using the process in [SECURITY.md](SECURITY.md); do not publish exploit details in a public issue.
 
-## License and reuse
+## License
 
-**No open-source license has been granted in this repository yet.** Public visibility does not itself grant permission to copy, modify, redistribute, or create derivative works. Please do not assume MIT, Apache-2.0, or another license applies. A license must be selected by the repository owner before the project can be represented as openly licensed.
+This project is licensed under the **MIT License**. See [LICENSE](LICENSE) for the full text. You may use, copy, modify, merge, publish, distribute, sublicense, and sell copies of the project, subject to the license conditions.
+
+Third-party names, trademarks, platform documentation, and externally sourced materials remain subject to their respective owners' terms. The MIT license applies to this repository's original project materials to the extent the copyright holder has rights to license them.
 
 ## Maintainer notes
 
