@@ -1,10 +1,14 @@
 # Changelog
 
-## 1.0.0 — 2026-12-17
+## 1.1.0 — 2026-12-18
 
-- Established the universal UI/UX Design Agent and portable Agent Skills distribution.
-- Included universal principles and dedicated web, desktop, smartphone, tablet/foldable, design-system, and accessibility reference guides.
-- Added Claude Code native skill and read-only planning subagent.
-- Added Gemini CLI workspace skill and local subagent.
-- Added ChatGPT Skills upload guidance with account/workspace eligibility caveat.
-- Added portable installation, architecture, and release conformance documentation.
+- Added a native Claude Code plugin with a marketplace catalog and isolated plugin payload.
+- Added a native Gemini CLI extension with bundled Agent Skill and native subagent.
+- Added idempotent install/update scripts for PowerShell and Bash.
+- Added reproducible ZIP packaging for ChatGPT Skills, Claude Code, and Gemini CLI.
+- Added automated manifest/payload validation and CI packaging.
+- Documented the ChatGPT upload step as user-mediated because unattended account installation is not supported.
+
+## 1.0.0
+
+- Established the canonical portable Agent Skill and platform adapters.
