@@ -16,7 +16,7 @@ It contains the primary `SKILL.md` and the complete reference library. All platf
 - **Claude Code plugin:** `platforms/claude-plugin/.claude-plugin/plugin.json`, `platforms/claude-plugin/skills/`, and `platforms/claude-plugin/agents/`
 - **Gemini CLI workspace adapter:** canonical skill discovery through `.agents/skills/` and local subagent in `.gemini/agents/`
 - **Gemini CLI extension:** root `gemini-extension.json`, root `GEMINI.md`, `skills/`, and `agents/`
-- **ChatGPT:** generated ZIP of the canonical skill directory; upload is performed by the account holder through the product UI.
+- **ChatGPT:** generated ZIP with `SKILL.md` and `references/` at archive root; upload is performed by the account holder through the product UI.
 
 The Gemini CLI adapter is considered legacy/maintenance-only while the upstream product transitions. See `distribution/README.md`.
 
