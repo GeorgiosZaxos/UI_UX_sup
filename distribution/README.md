@@ -11,7 +11,7 @@ This repository maintains one canonical Agent Skill and platform-specific adapte
 | Claude Code marketplace | `.claude-plugin/marketplace.json` and `platforms/claude-plugin/` | Claude Code marketplace/plugin CLI | Supported; verify current CLI |
 | Gemini CLI workspace | `.agents/skills/` and `.gemini/agents/` | Open the repository as a trusted workspace | Legacy/maintenance only |
 | Gemini CLI extension | Root `gemini-extension.json`, `GEMINI.md`, `skills/`, and `agents/` | `gemini extensions install` | Legacy/maintenance only |
-| ChatGPT | ZIP containing the canonical skill directory | Upload through the Skills UI where enabled | User-mediated |
+| ChatGPT | ZIP with `SKILL.md` and `references/` at archive root | Upload through the Skills UI where enabled | User-mediated |
 
 ## Gemini CLI lifecycle notice
 
@@ -29,7 +29,7 @@ References:
 - **Claude Code marketplace:** catalog plus the self-contained plugin directory, plugin manifest, skill, references, and read-only subagent.
 - **Gemini CLI workspace:** `.gemini/agents/` contains the workspace-local subagent; the portable skill is under `.agents/skills/`.
 - **Gemini CLI extension:** extension manifest, context file, skill, references, and extension-local subagent.
-- **ChatGPT:** the canonical skill directory packaged as a ZIP with a stable top-level directory.
+- **ChatGPT:** the canonical skill files packaged at archive root; no Claude or Gemini subagent definitions are included.
 
 Build all archives with:
 
