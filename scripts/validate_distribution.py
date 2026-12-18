@@ -34,7 +34,7 @@ def load_json(path: Path) -> dict:
 def main() -> int:
     """Check all manifests and self-contained Claude plugin payload files."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    claude_manifest = load_json(ROOT / ".claude-plugin/plugin.json")
+    claude_manifest = load_json(ROOT / "platforms/claude-plugin/.claude-plugin/plugin.json")
     marketplace = load_json(ROOT / ".claude-plugin/marketplace.json")
     gemini_manifest = load_json(ROOT / "gemini-extension.json")
 
@@ -47,21 +47,21 @@ def main() -> int:
     if gemini_manifest.get("contextFileName") != "GEMINI.md":
         raise ValueError("Gemini extension context file is not configured")
 
-    skill = ROOT / "skills/ui-ux-design-agent/SKILL.md"
-    agent = ROOT / "agents/ui-ux-design-agent.md"
+    skill = ROOT / "platforms/claude-plugin/skills/ui-ux-design-agent/SKILL.md"
+    agent = ROOT / "platforms/claude-plugin/agents/ui-ux-design-agent.md"
     if not skill.is_file() or not agent.is_file():
         raise FileNotFoundError("Claude plugin skill or agent payload is missing")
     skill_text = skill.read_text(encoding="utf-8")
     if "name: ui-ux-design-agent" not in skill_text:
         raise ValueError("Claude skill frontmatter name is invalid")
 
-    references = ROOT / "skills/ui-ux-design-agent/references"
+    references = ROOT / "platforms/claude-plugin/skills/ui-ux-design-agent/references"
     actual = {path.name for path in references.glob("*.md")}
     missing = REQUIRED_REFERENCES - actual
     if missing:
         raise FileNotFoundError(f"Claude plugin references missing: {sorted(missing)}")
 
-    for path in (ROOT / "installers/install.ps1", ROOT / "installers/install.sh"):
+    gemini_agent = ROOT / "agents/ui-ux-design-agent.md"\n    if not gemini_agent.is_file() or "kind: local" not in gemini_agent.read_text(encoding="utf-8"):\n        raise FileNotFoundError("Gemini extension subagent is missing or malformed")\n\n    for path in (ROOT / "installers/install.ps1", ROOT / "installers/install.sh"):
         if not path.is_file() or path.stat().st_size == 0:
             raise FileNotFoundError(f"Installer missing or empty: {path}")
 
