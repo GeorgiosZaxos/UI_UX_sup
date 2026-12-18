@@ -8,7 +8,8 @@
 - Made portable skill replacement stage-first with rollback to the previous installation.
 - Added canonical skill/reference parity checks and version consistency validation.
 - Added contributor, security, and conduct guidance plus issue and pull request templates.
-- Added Dependabot for GitHub Actions and expanded Ubuntu/Windows CI validation.
+- Added Dependabot for GitHub Actions, CodeQL scanning, and expanded Ubuntu/Windows CI validation.
+- Added editor configuration, citation metadata, and a repeatable release checklist.
 
 ## 1.1.0 — 2026-12-18
 
