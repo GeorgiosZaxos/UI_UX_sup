@@ -20,6 +20,7 @@ REQUIRED_REFERENCES = {
     "web_app_design.md",
 }
 PLATFORM_SKILLS = (
+    ROOT / ".claude/skills/ui-ux-design-agent",
     ROOT / "platforms/claude-plugin/skills/ui-ux-design-agent",
     ROOT / "skills/ui-ux-design-agent",
 )
@@ -98,6 +99,10 @@ def main() -> int:
 
     claude_agent = ROOT / "platforms/claude-plugin/agents/ui-ux-design-agent.md"
     require_file(claude_agent)
+    claude_workspace_agent = ROOT / ".claude/agents/ui-ux-design-agent.md"
+    require_file(claude_workspace_agent)
+    gemini_workspace_agent = ROOT / ".gemini/agents/ui-ux-design-agent.md"
+    require_file(gemini_workspace_agent)
     gemini_agent = ROOT / "agents/ui-ux-design-agent.md"
     require_file(gemini_agent)
     if "kind: local" not in gemini_agent.read_text(encoding="utf-8"):
