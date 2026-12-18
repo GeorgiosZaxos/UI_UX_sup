@@ -9,7 +9,8 @@
 - Added canonical skill/reference parity checks and version consistency validation.
 - Added contributor, security, and conduct guidance plus issue and pull request templates.
 - Added Dependabot for GitHub Actions, CodeQL scanning, and expanded Ubuntu/Windows CI validation.
-- Added editor configuration, citation metadata, and a repeatable release checklist.
+- Added editor configuration, citation metadata, a release checklist, and standard build-artifact ignores.
+- Made distribution ZIP metadata deterministic and added reproducibility checks.
 
 ## 1.1.0 — 2026-12-18
 
