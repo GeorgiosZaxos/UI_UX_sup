@@ -5,10 +5,18 @@ from __future__ import annotations
 import argparse
 import logging
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 LOG = logging.getLogger("distribution-packager")
+
+
+def add_file(bundle: ZipFile, source: Path, archive_name: str) -> None:
+    """Write a file with stable metadata so identical inputs yield identical ZIPs."""
+    info = ZipInfo(archive_name, date_time=(2020, 1, 1, 0, 0, 0))
+    info.compress_type = ZIP_DEFLATED
+    info.external_attr = 0o100644 << 16
+    bundle.writestr(info, source.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)
 
 
 def archive(
@@ -31,10 +39,10 @@ def archive(
                     # ChatGPT requires SKILL.md and references/ at archive root.
                     base = item.relative_to(source) if flatten_directories else item.relative_to(ROOT)
                     arcname = Path(prefix) / base
-                    bundle.write(item, arcname.as_posix())
+                    add_file(bundle, item, arcname.as_posix())
             elif source.is_file():
                 arcname = Path(prefix) / source.relative_to(ROOT)
-                bundle.write(source, arcname.as_posix())
+                add_file(bundle, source, arcname.as_posix())
             else:
                 raise FileNotFoundError(f"Distribution input does not exist: {relative}")
     LOG.info("Created %s (%d bytes)", destination, destination.stat().st_size)
