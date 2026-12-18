@@ -46,4 +46,4 @@ Thank you for considering a contribution. This repository is an agent-instructio
 - [ ] Documentation and changelog are updated.
 - [ ] No secrets, personal data, generated caches, or unrelated files are included.
 
-By submitting a contribution, you confirm that you have the right to submit it. The repository currently has no open-source license; do not assume that contribution grants broad reuse rights or that the project is licensed for redistribution.
+By submitting a contribution, you confirm that you have the right to submit it. Unless a contribution explicitly states otherwise and is accepted by the maintainer, contributions to this repository are provided under the repository's MIT License.
