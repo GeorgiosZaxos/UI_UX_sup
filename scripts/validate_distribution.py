@@ -40,8 +40,9 @@ def main() -> int:
 
     if claude_manifest.get("name") != "ui-ux-design-agent":
         raise ValueError("Unexpected Claude plugin name")
-    if not any(item.get("name") == "ui-ux-design-agent" for item in marketplace.get("plugins", [])):
-        raise ValueError("Claude marketplace does not register the UI/UX plugin")
+    registrations = [item for item in marketplace.get("plugins", []) if item.get("name") == "ui-ux-design-agent"]
+    if not registrations or registrations[0].get("source") != "./platforms/claude-plugin":
+        raise ValueError("Claude marketplace does not point to the isolated native plugin")
     if gemini_manifest.get("name") != "ui-ux-design-agent":
         raise ValueError("Unexpected Gemini extension name")
     if gemini_manifest.get("contextFileName") != "GEMINI.md":
@@ -60,6 +61,14 @@ def main() -> int:
     missing = REQUIRED_REFERENCES - actual
     if missing:
         raise FileNotFoundError(f"Claude plugin references missing: {sorted(missing)}")
+
+    gemini_skill = ROOT / "skills/ui-ux-design-agent/SKILL.md"
+    if not gemini_skill.is_file():
+        raise FileNotFoundError("Gemini extension skill is missing")
+    gemini_references = ROOT / "skills/ui-ux-design-agent/references"
+    gemini_missing = REQUIRED_REFERENCES - {path.name for path in gemini_references.glob("*.md")}
+    if gemini_missing:
+        raise FileNotFoundError(f"Gemini extension references missing: {sorted(gemini_missing)}")
 
     gemini_agent = ROOT / "agents/ui-ux-design-agent.md"
     if not gemini_agent.is_file() or "kind: local" not in gemini_agent.read_text(encoding="utf-8"):
