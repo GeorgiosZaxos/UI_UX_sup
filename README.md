@@ -1,12 +1,11 @@
 # UI/UX Design Agent
 
 [![Validate and package](https://github.com/GeorgiosZaxos/UI_UX_sup/actions/workflows/validate-distributions.yml/badge.svg?branch=main)](https://github.com/GeorgiosZaxos/UI_UX_sup/actions/workflows/validate-distributions.yml)
-[![Release](https://img.shields.io/github/v/release/GeorgiosZaxos/UI_UX_sup?display_name=tag)](https://github.com/GeorgiosZaxos/UI_UX_sup/releases)
 [![License](https://img.shields.io/badge/license-not_yet_granted-lightgrey)](#license-and-reuse)
 
 A platform-, framework-, vendor-, and model-agnostic UI/UX design specialist for product discovery, interface design, UX audits, redesigns, accessibility, design systems, and developer handoffs.
 
-**Current project version:** 1.1.0  
+**Current project version:** 1.1.1  
 **Guidelines baseline:** UI/UX Principles 2.1 / Cross-Platform Guideline Pack 1.0  
 **Default mode:** design, specification, and review—not application implementation.
 
