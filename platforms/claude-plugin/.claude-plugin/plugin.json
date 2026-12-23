@@ -1,7 +1,7 @@
 {
   "name": "ui-ux-design-agent",
-  "version": "1.1.1",
-  "description": "Universal senior UI/UX design agent with cross-platform standards, accessibility guidance, and evidence-based design QA.",
+  "version": "1.2.0",
+  "description": "Universal UI/UX design agent governed by UI/UX Principles 1.3.0, with mandatory requirements traceability, six-layer specifications, state-matrix and accessibility gates.",
   "author": {
     "name": "Georgios Zachos"
   },
