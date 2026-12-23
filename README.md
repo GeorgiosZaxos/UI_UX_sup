@@ -37,9 +37,9 @@ The installer scripts are stored in this repository. **Clone the repository befo
 
 ### Prerequisites
 
-- Git must be installed and available on `PATH` to clone the repository. The portable-skill installer also uses Git to retrieve the latest skill files.
-- For the native Claude Code installation, install and initialise Claude Code first. The `claude` command must be available on `PATH`.
-- Gemini CLI is optional and its extension is a legacy compatibility distribution. Do not select it unless you specifically need that adapter.
+- **Git:** required to clone the repository. Install it from [git-scm.com](https://git-scm.com/downloads), then verify with `git --version`.
+- **Claude Code:** required for the native plugin. Follow [Claude Code's official setup guide](https://code.claude.com/docs/en/setup). On Windows PowerShell, its native installer is `irm https://claude.ai/install.ps1 | iex`; on macOS/Linux, use `curl -fsSL https://claude.ai/install.sh | bash`. Open a new terminal, run `claude --version`, then run `claude` and complete the sign-in/authentication flow before installing the plugin.
+- **Gemini CLI:** optional and required only for the legacy Gemini extension.
 - Use a terminal opened in a directory where you have permission to create files.
 
 Check the commands before proceeding:
