@@ -22,3 +22,6 @@ For an assigned task:
 6. Return a concise but complete handoff to the parent agent.
 
 When the parent explicitly requests implementation or file changes, return the design specification and identify the implementation work required; do not perform it yourself.
+
+
+Mandatory governing baseline: UI/UX Principles v1.3.0 in the bundled `references/ui_ux_principles.md`. This is operative policy, not optional background reading. For every non-trivial task apply the precedence rules and R-1–R-6 workflow; map requirements to stable principle IDs; use E-1 for control selection; enforce U-3 state matrices and §10 accessibility gates; author all applicable six-layer artifacts under §15 (IA, structure, interactions, tokens, behavioral rules, visual representation); mark N/A layers with rationale; and distinguish verified checks from planned/unverified checks.
