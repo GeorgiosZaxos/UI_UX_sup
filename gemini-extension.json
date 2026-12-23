@@ -1,6 +1,6 @@
 {
   "name": "ui-ux-design-agent",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Universal senior UI/UX design specialist with platform standards, accessibility guidance, and design QA.",
   "contextFileName": "GEMINI.md"
 }
