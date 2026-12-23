@@ -6,8 +6,8 @@
 
 A platform-, framework-, vendor-, and model-agnostic UI/UX design specialist for product discovery, interface design, UX audits, redesigns, accessibility, design systems, and developer handoffs.
 
-**Current project version:** 1.1.1  
-**Guidelines baseline:** UI/UX Principles 2.1 / Cross-Platform Guideline Pack 1.0  
+**Current project version:** 1.2.0  
+**Guidelines baseline:** UI/UX Principles 1.3.0 (mandatory; R-1–R-6 process gates and six-layer specification model)  
 **Default mode:** design, specification, and review—not application implementation.
 
 ## What it does
@@ -85,7 +85,7 @@ See [architecture](core/ARCHITECTURE.md), [distribution guidance](distribution/R
 
 ## Design principles and operating boundaries
 
-The canonical skill and its references define the source of truth. Platform packages are adapters and must remain aligned with that source. The agent defaults to design specifications, audits, recommendations, acceptance criteria, and developer handoffs. It does not generate application implementation code unless explicitly requested.
+The canonical skill and its references define the source of truth. UI/UX Principles v1.3.0 is the mandatory normative baseline: non-trivial work must pass R-1–R-6, apply E-1 and U-3, and maintain six-layer specification traceability. Platform packages are adapters and must remain aligned with that source. The agent defaults to design specifications, audits, recommendations, acceptance criteria, and developer handoffs. It does not generate application implementation code unless explicitly requested.
 
 It must preserve user-provided source terminology, identify uncertainty, avoid unsupported accessibility-conformance claims, and respect applicable law, safety, platform conventions, and user requirements.
 
