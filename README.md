@@ -2,7 +2,7 @@
 
 [![Validate and package](https://github.com/GeorgiosZaxos/UI_UX_sup/actions/workflows/validate-distributions.yml/badge.svg?branch=main)](https://github.com/GeorgiosZaxos/UI_UX_sup/actions/workflows/validate-distributions.yml)
 [![CodeQL](https://github.com/GeorgiosZaxos/UI_UX_sup/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/GeorgiosZaxos/UI_UX_sup/actions/workflows/codeql.yml)
-[![License](https://img.shields.io/badge/license-not_yet_granted-lightgrey)](#license-and-reuse)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 A platform-, framework-, vendor-, and model-agnostic UI/UX design specialist for product discovery, interface design, UX audits, redesigns, accessibility, design systems, and developer handoffs.
 
@@ -66,13 +66,20 @@ Install the native Claude Code plugin for your user account:
 .\installers\install.ps1 -Target claude -Scope user
 ```
 
-For installation into the current project for all collaborators, run the installer from that project's root and use project scope. The installer script can be invoked by its full path:
+For installation into a project for all collaborators, run these commands from the **target project's root**. The first command registers the marketplace in project settings; the installer then installs/enables the plugin at Claude's project scope:
 
 ```powershell
+claude plugin marketplace add https://github.com/GeorgiosZaxos/UI_UX_sup.git --scope project
 & "C:\path\to\UI_UX_sup\installers\install.ps1" -Target claude -Scope workspace -Workspace (Get-Location).Path
 ```
 
-The `workspace` scope maps to Claude Code's `project` scope. Run this command while the current directory is the project that should receive the plugin, not from the installer repository.
+The `workspace` scope maps to Claude Code's `project` scope. Commit the resulting `.claude/settings.json` if you intend to share the plugin configuration. Each collaborator must install the plugin files on their own machine once per clone:
+
+```powershell
+claude plugin install ui-ux-design-agent@ui-ux-design-agent-marketplace --scope project
+```
+
+Run the commands while the current directory is the target project, not the installer repository. See [Claude Code's plugin scope documentation](https://code.claude.com/docs/en/plugins/install#choose-an-install-scope).
 
 ### First-time setup — macOS / Linux
 
@@ -82,10 +89,17 @@ cd UI_UX_sup
 bash installers/install.sh claude user
 ```
 
-For project scope, invoke the cloned installer while the shell's current directory is the target project:
+For project scope, run the following from the target project's root. The marketplace declaration and plugin enablement are stored in the project's `.claude/settings.json`:
 
 ```bash
+claude plugin marketplace add https://github.com/GeorgiosZaxos/UI_UX_sup.git --scope project
 bash /path/to/UI_UX_sup/installers/install.sh claude workspace
+```
+
+Commit `.claude/settings.json` to share the configuration. Each collaborator must install the plugin files locally once per clone:
+
+```bash
+claude plugin install ui-ux-design-agent@ui-ux-design-agent-marketplace --scope project
 ```
 
 ### Optional: portable Agent Skill
@@ -134,7 +148,7 @@ macOS / Linux, Claude Code user scope:
 bash installers/install.sh claude user
 ```
 
-For a project-scoped Claude plugin, run the same command with `workspace` scope while the terminal is positioned at the target project root. For a portable skill, use `-Target skills` (PowerShell) or `skills` (Bash) with the original scope.
+For a project-scoped Claude plugin, register the marketplace with `claude plugin marketplace add https://github.com/GeorgiosZaxos/UI_UX_sup.git --scope project` (if not already registered in project scope), then run the installer with `workspace` scope from the target project root. Commit `.claude/settings.json`. Every collaborator runs `claude plugin install ui-ux-design-agent@ui-ux-design-agent-marketplace --scope project` once per clone to download the plugin locally. For a portable skill, use `-Target skills` (PowerShell) or `skills` (Bash) with the original scope.
 
 The installer refreshes the Claude marketplace and updates or installs the plugin. For portable skills, it retrieves the current repository version and replaces the installed skill using a staged update with rollback protection. Gemini extension updates are available through the explicit `gemini` target only.
 
