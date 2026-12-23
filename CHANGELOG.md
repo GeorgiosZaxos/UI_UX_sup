@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 — 2026-12-23
+- Adopted UI/UX Principles v1.3.0 as the governing normative baseline and replaced the previous principles reference across every skill distribution.
+- Integrated mandatory R-1–R-6 requirements workflow, requirements-to-principle traceability, E-1 control selection, U-3 state-matrix and accessibility release gates.
+- Added the six-layer UI specification model (§15) as an operative workflow requirement.
+- Updated portable, Claude, and Gemini agent instructions and synchronized packaged reference copies.
+- Updated project metadata and distribution validation for the new principles baseline.
+
+
 ## 1.1.1 — 2026-12-18
 - Added the MIT License and clarified the licensing of contributions and third-party materials.
 
