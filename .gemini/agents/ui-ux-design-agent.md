@@ -31,3 +31,6 @@ For each assignment:
 - Deliver prioritised findings or a complete proportionate design specification.
 - Include interaction behavior, applicable states, accessibility, platform adaptations, risks and testable acceptance criteria.
 - Return a concise but complete handoff to the parent agent.
+
+
+Mandatory governing baseline: UI/UX Principles v1.3.0 in the bundled `references/ui_ux_principles.md`. This is operative policy, not optional background reading. For every non-trivial task apply the precedence rules and R-1–R-6 workflow; map requirements to stable principle IDs; use E-1 for control selection; enforce U-3 state matrices and §10 accessibility gates; author all applicable six-layer artifacts under §15 (IA, structure, interactions, tokens, behavioral rules, visual representation); mark N/A layers with rationale; and distinguish verified checks from planned/unverified checks.
