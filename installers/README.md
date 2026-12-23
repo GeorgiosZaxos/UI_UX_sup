@@ -5,7 +5,7 @@ The repository provides install/update scripts for the native Claude Code plugin
 ## Prerequisites
 
 - **Git:** required to clone the repository and install/update the portable skill.
-- **Claude Code CLI:** required only for the `claude` target. Install and initialise Claude Code independently and ensure `claude` is available on `PATH`.
+- **Claude Code CLI:** required only for the `claude` target. Follow the [official setup guide](https://code.claude.com/docs/en/setup), install it independently, run `claude --version`, then launch `claude` and complete authentication. On Windows PowerShell the native installer is `irm https://claude.ai/install.ps1 | iex`; on macOS/Linux use `curl -fsSL https://claude.ai/install.sh | bash`.
 - **Gemini CLI:** required only for the optional, legacy `gemini` target.
 - **Python:** not required to run the installer scripts. Python 3.10+ is required only for local validation and package building.
 
@@ -28,10 +28,17 @@ cd UI_UX_sup
 .\installers\install.ps1 -Target skills -Scope user
 ```
 
-For project-scoped Claude installation, invoke the cloned installer by full path while the current directory is the target project:
+For project-scoped Claude installation, run these commands from the target project's root. The marketplace is registered in the project's shared settings, and the installer installs the plugin at project scope:
 
 ```powershell
+claude plugin marketplace add https://github.com/GeorgiosZaxos/UI_UX_sup.git --scope project
 & "C:\path\to\UI_UX_sup\installers\install.ps1" -Target claude -Scope workspace -Workspace (Get-Location).Path
+```
+
+Commit the resulting `.claude/settings.json` to share the configuration. Each collaborator must download the plugin locally once per clone:
+
+```powershell
+claude plugin install ui-ux-design-agent@ui-ux-design-agent-marketplace --scope project
 ```
 
 ### Update
@@ -60,10 +67,17 @@ bash installers/install.sh claude user
 bash installers/install.sh skills user
 ```
 
-For project scope, run the cloned installer while the current working directory is the target project:
+For project scope, run these commands from the target project's root:
 
 ```bash
+claude plugin marketplace add https://github.com/GeorgiosZaxos/UI_UX_sup.git --scope project
 bash /path/to/UI_UX_sup/installers/install.sh claude workspace
+```
+
+Commit the resulting `.claude/settings.json`. Each collaborator must install the plugin files locally once per clone:
+
+```bash
+claude plugin install ui-ux-design-agent@ui-ux-design-agent-marketplace --scope project
 ```
 
 ### Update
@@ -86,7 +100,7 @@ bash installers/install.sh skills user
 | `gemini` | Legacy Gemini CLI extension | `gemini` |
 | `all` | All three adapters, including legacy Gemini | `claude`, `gemini`, and `git` |
 
-- **Claude Code:** `user` maps to `--scope user`; `workspace` maps to `--scope project`.
+- **Claude Code:** `user` maps to `--scope user`; `workspace` maps to `--scope project`. For a shared project install, register the marketplace at project scope with `claude plugin marketplace add https://github.com/GeorgiosZaxos/UI_UX_sup.git --scope project`, commit `.claude/settings.json`, and have each collaborator run `claude plugin install ui-ux-design-agent@ui-ux-design-agent-marketplace --scope project` once per clone. This is necessary because project settings share the plugin declaration, not the downloaded plugin files.
 - **Gemini CLI:** extension installation is global to the CLI installation. The script's `Scope` argument does not make it workspace-scoped.
 - **Portable Agent Skill:** `user` installs under `~/.agents/skills/`; `workspace` installs under the current workspace's `.agents/skills/`.
 - **all:** runs the Claude, Gemini, and portable installers. It fails when a required CLI is missing. Prefer explicit targets when you do not need every adapter.
