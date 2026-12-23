@@ -31,30 +31,170 @@ The agent must not claim to have tested an interface unless it actually used an 
 | Gemini CLI — extension | Root manifest, `GEMINI.md`, `skills/`, and `agents/` | Legacy/maintenance only |
 | ChatGPT | Upload-ready skill ZIP | User-mediated upload; availability depends on account/workspace |
 
-## Quick installation
+## Installation and updates
 
-### Windows PowerShell
+The installer scripts are stored in this repository. **Clone the repository before running them.** The scripts install the agent into an existing host; they do not install Git, Claude Code, or Gemini CLI.
+
+### Prerequisites
+
+- Git must be installed and available on `PATH` to clone the repository. The portable-skill installer also uses Git to retrieve the latest skill files.
+- For the native Claude Code installation, install and initialise Claude Code first. The `claude` command must be available on `PATH`.
+- Gemini CLI is optional and its extension is a legacy compatibility distribution. Do not select it unless you specifically need that adapter.
+- Use a terminal opened in a directory where you have permission to create files.
+
+Check the commands before proceeding:
+
+```text
+git --version
+claude --version
+```
+
+Run only the checks for the host you intend to install. The installer will report a missing required command.
+
+### First-time setup — Windows PowerShell
+
+Clone the repository and enter its directory:
 
 ```powershell
-# Install/update Claude Code, Gemini CLI (legacy), and the portable user skill.
-./installers/install.ps1 -Target all -Scope user
-
-# Install only the portable skill in the current project.
-./installers/install.ps1 -Target skills -Scope workspace
+git clone https://github.com/GeorgiosZaxos/UI_UX_sup.git
+Set-Location UI_UX_sup
 ```
 
-### macOS / Linux
+Install the native Claude Code plugin for your user account:
+
+```powershell
+.\installers\install.ps1 -Target claude -Scope user
+```
+
+For installation into the current project for all collaborators, run the installer from that project's root and use project scope. The installer script can be invoked by its full path:
+
+```powershell
+& "C:\path\to\UI_UX_sup\installers\install.ps1" -Target claude -Scope workspace -Workspace (Get-Location).Path
+```
+
+The `workspace` scope maps to Claude Code's `project` scope. Run this command while the current directory is the project that should receive the plugin, not from the installer repository.
+
+### First-time setup — macOS / Linux
 
 ```bash
-./installers/install.sh all user
-./installers/install.sh skills workspace
+git clone https://github.com/GeorgiosZaxos/UI_UX_sup.git
+cd UI_UX_sup
+bash installers/install.sh claude user
 ```
 
-The installer uses Git and the relevant host CLI. It does not install those host applications or bypass their authentication and trust prompts. Review [installation details](installers/README.md) before running it.
+For project scope, invoke the cloned installer while the shell's current directory is the target project:
 
-### ChatGPT
+```bash
+bash /path/to/UI_UX_sup/installers/install.sh claude workspace
+```
 
-Build the skill ZIP using the packaging instructions below, then upload it through the Skills interface if that capability is available to your account or workspace. This step is not unattended.
+### Optional: portable Agent Skill
+
+Use this target only for tools that discover portable Agent Skills from the `.agents/skills/` directory. It is not required when using the native Claude Code plugin.
+
+Windows PowerShell:
+
+```powershell
+# User-wide installation.
+.\installers\install.ps1 -Target skills -Scope user
+
+# Current workspace installation (run from the target workspace root).
+.\installers\install.ps1 -Target skills -Scope workspace
+```
+
+macOS / Linux:
+
+```bash
+# User-wide installation.
+bash installers/install.sh skills user
+
+# Current workspace installation (run from the target workspace root).
+bash /path/to/UI_UX_sup/installers/install.sh skills workspace
+```
+
+### Updating an existing installation
+
+First update the local installer repository. Open a terminal in the cloned `UI_UX_sup` directory:
+
+```bash
+git pull --ff-only
+```
+
+Then run the installer again for the target and scope used during the original installation.
+
+Windows PowerShell, Claude Code user scope:
+
+```powershell
+.\installers\install.ps1 -Target claude -Scope user
+```
+
+macOS / Linux, Claude Code user scope:
+
+```bash
+bash installers/install.sh claude user
+```
+
+For a project-scoped Claude plugin, run the same command with `workspace` scope while the terminal is positioned at the target project root. For a portable skill, use `-Target skills` (PowerShell) or `skills` (Bash) with the original scope.
+
+The installer refreshes the Claude marketplace and updates or installs the plugin. For portable skills, it retrieves the current repository version and replaces the installed skill using a staged update with rollback protection. Gemini extension updates are available through the explicit `gemini` target only.
+
+### Gemini CLI (legacy adapter only)
+
+The Gemini extension is optional and is maintained as a legacy compatibility adapter. It is not included in the recommended Claude setup.
+
+Windows PowerShell:
+
+```powershell
+.\installers\install.ps1 -Target gemini
+```
+
+macOS / Linux:
+
+```bash
+bash installers/install.sh gemini
+```
+
+The Gemini extension install/update is global to that CLI installation; the installer's `Scope` argument does not make it workspace-scoped. Review and approve Gemini's normal extension consent prompt.
+
+### Verify and activate
+
+For Claude Code:
+
+```text
+claude plugin list
+```
+
+Then start a new Claude Code session or run `/reload-plugins` in an existing session. Open `/plugin` and check the Installed tab. Use slash-command autocomplete to locate the skill provided by the plugin.
+
+For a portable skill, verify that the installed directory contains both `SKILL.md` and `references/`. On Windows, for example:
+
+```powershell
+Test-Path "$HOME\.agents\skills\ui-ux-design-agent\SKILL.md"
+Test-Path "$HOME\.agents\skills\ui-ux-design-agent\references\ui_ux_principles.md"
+```
+
+On macOS / Linux:
+
+```bash
+test -f "$HOME/.agents/skills/ui-ux-design-agent/SKILL.md"
+test -f "$HOME/.agents/skills/ui-ux-design-agent/references/ui_ux_principles.md"
+```
+
+If the host does not discover the skill immediately, start a new session or use the host's documented skill-refresh mechanism.
+
+### Install all available adapters
+
+The `all` target installs/updates Claude Code, the legacy Gemini extension, and the portable skill. It requires the relevant CLI applications and Git to be installed already. Use it only when you intentionally need all three:
+
+```powershell
+.\installers\install.ps1 -Target all -Scope user
+```
+
+```bash
+bash installers/install.sh all user
+```
+
+The installer does not install host applications, sign in to accounts, bypass trust prompts, or install a skill into a ChatGPT account. For ChatGPT, build and upload the ZIP using the instructions in [ChatGPT installation](distribution/chatgpt/INSTALLATION.md). Review [installer details](installers/README.md) before running installer scripts.
 
 ## Build and validate locally
 
