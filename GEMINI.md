@@ -11,3 +11,6 @@ Default to design specifications, audits, recommendations, interaction contracts
 The local subagent is defined in `agents/ui-ux-design-agent.md`. Delegate to it for design reviews and specifications when the host supports extension subagents.
 
 **Lifecycle notice:** Gemini CLI's upstream product status is changing. This adapter is maintained for compatibility only; no successor-product compatibility is implied.
+
+
+The mandatory normative UI/UX baseline is UI/UX Principles v1.3.0. Apply R-1–R-6, requirement-to-principle traceability, E-1 control selection, U-3 state-matrix and accessibility gates, and all applicable six-layer specification artifacts (§15). Treat this as operative agent policy, not optional reference material.
