@@ -19,6 +19,7 @@ REQUIRED_REFERENCES = {
     "ui_ux_principles.md",
     "web_app_design.md",
 }
+PRINCIPLES_VERSION = "1.3.0"
 PLATFORM_SKILLS = (
     ROOT / ".claude/skills/ui-ux-design-agent",
     ROOT / "platforms/claude-plugin/skills/ui-ux-design-agent",
@@ -48,7 +49,18 @@ def validate_skill_parity() -> None:
     canonical_skill = canonical / "SKILL.md"
     require_file(canonical_skill)
     canonical_text = canonical_skill.read_bytes()
+    canonical_skill_text = canonical_text.decode("utf-8")
+    if "Governing UI/UX principles baseline" not in canonical_skill_text:
+        raise ValueError("Canonical skill does not declare the governing principles baseline")
+    if "R-1" not in canonical_skill_text or "six-layer" not in canonical_skill_text.lower():
+        raise ValueError("Canonical skill is missing the mandatory requirements workflow or six-layer model")
+
     canonical_refs = canonical / "references"
+    principles_path = canonical_refs / "ui_ux_principles.md"
+    require_file(principles_path)
+    principles_text = principles_path.read_text(encoding="utf-8")
+    if f"**Version:** {PRINCIPLES_VERSION}" not in principles_text:
+        raise ValueError(f"Expected UI/UX Principles v{PRINCIPLES_VERSION} in canonical reference")
     actual_refs = {item.name for item in canonical_refs.glob("*.md")}
     missing = REQUIRED_REFERENCES - actual_refs
     if missing:
@@ -107,6 +119,10 @@ def main() -> int:
     require_file(gemini_agent)
     if "kind: local" not in gemini_agent.read_text(encoding="utf-8"):
         raise ValueError("Gemini extension subagent is missing or malformed")
+    for path in (claude_agent, claude_workspace_agent, gemini_workspace_agent, gemini_agent):
+        agent_text = path.read_text(encoding="utf-8")
+        if "UI/UX Principles v1.3.0" not in agent_text:
+            raise ValueError(f"Agent adapter does not declare UI/UX Principles v1.3.0: {path.relative_to(ROOT)}")
     require_file(ROOT / "GEMINI.md")
 
     for path in (ROOT / "installers/install.ps1", ROOT / "installers/install.sh"):
